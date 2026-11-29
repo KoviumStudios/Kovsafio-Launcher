@@ -1,0 +1,34 @@
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+secrets/
+private/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Local databases and player data
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+accounts.json
+sessions.json
+server-keys.json
+*.log
+
+# Generated application/build output
+node_modules/
+dist/
+out/
+release/
+coverage/
+.cache/
+*.asar
+.DS_Store
+Thumbs.db
