@@ -42,7 +42,7 @@ on:
           - windows-2022
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   select:
@@ -78,6 +78,8 @@ jobs:
       matrix: ${{ fromJSON(needs.select.outputs.matrix) }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
+    permissions:
+      contents: write
     env:
       GH_TOKEN: ${{ github.token }}
       KOVIUM_RELEASE_TAG: ${{ inputs.release_tag }}
@@ -234,6 +236,8 @@ jobs:
     if: inputs.target == 'all' || inputs.target == 'win32-x64'
     runs-on: ${{ inputs.windows_runner || 'windows-2025' }}
     timeout-minutes: 20
+    permissions:
+      contents: write
     env:
       GH_TOKEN: ${{ github.token }}
       KOVIUM_RELEASE_TAG: ${{ inputs.release_tag }}
